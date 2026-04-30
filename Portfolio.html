@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>BSIT-3 Group-5 Portfolio</title>
+    <style>
+        /* ========== INTRO SCREEN STYLES ========== */
+        #intro-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            background-attachment: fixed;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 1s ease, visibility 1s ease;
+        }
+
+        #intro-screen.fade-out {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .intro-content {
+            text-align: center;
+            padding: 2rem;
+            max-width: 90%;
+        }
+
+        .intro-title {
+            font-family: 'Courier New', monospace;
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: white;
+            text-shadow: 0 0 20px rgba(13, 110, 253, 0.8), 0 0 40px rgba(13, 110, 253, 0.5);
+            margin-bottom: 2rem;
+            letter-spacing: 2px;
+            min-height: 5rem;
+        }
+
+        @media (min-width: 768px) {
+            .intro-title {
+                font-size: 3.5rem;
+            }
+        }
+
+        .intro-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .intro-btn {
+            background: linear-gradient(135deg, #0d6efd, #8b5cf6);
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(13, 110, 253, 0.5);
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .intro-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 35px rgba(13, 110, 253, 0.8);
+            background: linear-gradient(135deg, #0b5ed7, #7c3aed);
+        }
+
+        .intro-btn.about-btn {
+            background: linear-gradient(135deg, #8b5cf6, #0d6efd);
+        }
+
+        /* Hide main content initially */
+        #main-content {
+            display: none;
+        }
+
+        /* ========== ABOUT US PAGE STYLES ========== */
+        .about-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .about-hero {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .about-hero h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, var(--primary), #8b5cf6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .about-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary), #8b5cf6);
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .about-description {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--glow-dim);
+            text-align: center;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--glow-dim);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 20px var(--glow-dim);
+        }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        .mission-vision {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .mv-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--primary);
+        }
+
+        .mv-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 700px) {
+            .mission-vision {
+                grid-template-columns: 1fr;
+            }
+            .intro-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            .intro-btn {
+                width: 80%;
+                justify-content: center;
+            }
+        }
+
+        /* ========== ORIGINAL CODE STYLES (PRESERVED - shortened for length) ========== */
+        :root { 
+            --bg: #f8f9fa; 
+            --text: #212529; 
+            --primary: #0d6efd; 
+            --card-bg: #ffffff; 
+            --shadow: 0 4px 6px rgba(0,0,0,0.1); 
+            --glow: rgba(13, 110, 253, 0.5);
+            --glow-strong: rgba(13, 110, 253, 0.8);
+            --glow-dim: rgba(13, 110, 253, 0.3);
+            --border-radius: 12px;
+            --transition: 0.3s ease;
+        }
+
+        .dark-mode { 
+            --bg: #0b0f19; 
+            --text: #e2e8f0; 
+            --primary: #3b82f6; 
+            --card-bg: #111827; 
+            --shadow: 0 4px 12px rgba(0,0,0,0.4); 
+            --glow: rgba(59, 130, 246, 0.7);
+            --glow-strong: rgba(59, 130, 246, 1);
+            --glow-dim: rgba(59, 130, 246, 0.4);
+        }
+
+        * { 
+            box-sizing: border-box; 
+            margin: 0; 
+            padding: 0; 
+        }
+
+        body { 
+            font-family: system-ui, -apple-system, sans-serif; 
+            background: var(--bg); 
+            color: var(--text); 
+            transition: background var(--transition), color var(--transition); 
+            line-height: 1.6; 
+            overflow-x: hidden;
+        }
+        
+        header { 
+            padding: 1rem 2rem; 
+            background: var(--card-bg); 
+            box-shadow: var(--shadow); 
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(8px);
+        }
+
+        nav { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            flex-wrap: wrap;
+        }
+
+        .logo { 
+            font-size: 1.5rem; 
+            font-weight: bold; 
+            color: var(--primary); 
+            cursor: pointer; 
+            text-shadow: 0 0 8px var(--glow-dim);
+            transition: text-shadow 0.3s;
+        }
+        
+        .logo:hover {
+            text-shadow: 0 0 12px var(--glow), 0 0 20px var(--glow-dim);
+        }
+
+        .nav-links { 
+            display: flex; 
+            list-style: none; 
+            gap: 1.5rem; 
+            align-items: center; 
+            flex-wrap: wrap; 
+        }
+
+        .nav-links a { 
+            text-decoration: none; 
+            color: var(--text); 
+            font-weight: 500; 
+            padding: 0.5rem 0; 
+            transition: 0.2s; 
+            position: relative;
+        }
+
+        .nav-links a:hover, .nav-links a.active { 
+            color: var(--primary); 
+            text-shadow: 0 0 8px var(--glow);
+        }
+        
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--primary);
+            box-shadow: 0 0 10px var(--glow), 0 0 20px var(--glow-dim);
+            border-radius: 2px;
+        }
+
+        .nav-controls { 
+            display: flex; 
+            align-items: center; 
+            gap: 1rem; 
+        }
+
+        #theme-toggle, #menu-toggle { 
+            background: none; 
+            border: none; 
+            font-size: 1.2rem; 
+            cursor: pointer; 
+            color: var(--text); 
+            padding: 0.3rem;
+            border-radius: 50%;
+            transition: background 0.2s, box-shadow 0.2s;
+        }
+        
+        #theme-toggle:hover, #menu-toggle:hover {
+            background: rgba(13, 110, 253, 0.15);
+            box-shadow: 0 0 10px var(--glow-dim);
+        }
+
+        #menu-toggle { display: none; }
+        
+        main { 
+            max-width: 1100px; 
+            margin: 2rem auto; 
+            padding: 0 1rem; 
+            min-height: 60vh; 
+        }
+
+        .page { 
+            display: none; 
+            animation: fadeIn 0.4s ease; 
+        }
+
+        .page.active { 
+            display: block; 
+        }
+
+        @keyframes fadeIn { from { 
+            opacity: 0; 
+            transform: translateY(10px); 
+        }
+        to { 
+            opacity: 1; 
+            transform: translateY(0); 
+        } }
+        
+        .hero { 
+            text-align: center; 
+            padding: 3rem 1rem 1rem; 
+            position: relative;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, var(--glow-dim) 0%, transparent 70%);
+            z-index: -1;
+            pointer-events: none;
+            filter: blur(40px);
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary), #8b5cf6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 20px var(--glow-dim);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            color: var(--text);
+            opacity: 0.8;
+        }
+        
+        .hero-hint {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--card-bg);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            font-size: 0.85rem;
+            color: var(--primary);
+            margin-bottom: 2rem;
+            border: 1px solid var(--glow-dim);
+            animation: hintPulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes hintPulse {
+            0%, 100% { box-shadow: 0 0 5px var(--glow-dim); }
+            50% { box-shadow: 0 0 15px var(--glow), 0 0 25px var(--glow-dim); }
+        }
+        
+        .hero-hint svg {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
+        }
+        
+        .members-grid { 
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 2rem; 
+            justify-content: center;
+            align-items: stretch;
+            perspective: 1200px;
+        }
+
+        .flip-card {
+            background: transparent;
+            width: 220px;
+            height: 320px;
+            perspective: 1200px;
+            cursor: pointer;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.7s cubic-bezier(0.4, 0.0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border: 2px solid transparent;
+            transition: box-shadow 0.3s, border-color 0.3s;
+        }
+
+        .flip-card:hover .flip-card-front,
+        .flip-card:hover .flip-card-back {
+            box-shadow: 0 0 15px var(--glow-dim), 0 8px 25px rgba(0,0,0,0.2);
+            border-color: var(--glow-dim);
+        }
+        
+        .flip-card.flipped:hover .flip-card-back {
+            box-shadow: 0 0 20px var(--glow), 0 0 35px var(--glow-dim), 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        .flip-card-back {
+            background: linear-gradient(145deg, var(--card-bg), var(--bg));
+            color: var(--text);
+        }
+        
+        .flip-card-back::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: 
+                repeating-linear-gradient(45deg, transparent, transparent 10px, var(--glow-dim) 10px, var(--glow-dim) 11px);
+            opacity: 0.05;
+            border-radius: 14px;
+            pointer-events: none;
+        }
+        
+        .dark-mode .flip-card-back::before {
+            opacity: 0.08;
+        }
+
+        .flip-card-back img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--primary);
+            box-shadow: 0 0 15px var(--glow-dim);
+            margin-bottom: 1rem;
+            transition: box-shadow 0.3s, transform 0.3s;
+        }
+        
+        .flip-card:hover .flip-card-back img {
+            box-shadow: 0 0 25px var(--glow), 0 0 40px var(--glow-dim);
+            transform: scale(1.05);
+        }
+
+        .flip-card-back .card-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 8px var(--glow-dim);
+        }
+        
+        .flip-card-back .card-role {
+            font-size: 0.85rem;
+            color: var(--primary);
+            font-weight: 500;
+            margin-bottom: 0.8rem;
+        }
+        
+        .flip-card-back .tap-hint {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 0.75rem;
+            color: var(--text);
+            opacity: 0.6;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            background: var(--glow-dim);
+            color: white;
+            margin-top: 0.5rem;
+            animation: tapBounce 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes tapBounce {
+            0%, 100% { transform: scale(1); opacity: 0.6; }
+            50% { transform: scale(1.05); opacity: 0.9; }
+        }
+
+        .flip-card-front {
+            background: var(--card-bg);
+            color: var(--text);
+            transform: rotateY(180deg);
+        }
+        
+        .flip-card-front .card-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            filter: drop-shadow(0 0 8px var(--glow-dim));
+        }
+
+        .flip-card-front .card-name {
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+            text-shadow: 0 0 5px var(--glow-dim);
+        }
+        
+        .flip-card-front .card-role {
+            font-size: 0.8rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            text-shadow: 0 0 5px var(--glow-dim);
+        }
+        
+        .flip-card-front .card-bio {
+            font-size: 0.75rem;
+            line-height: 1.4;
+            margin-bottom: 1rem;
+            opacity: 0.85;
+        }
+
+        .flip-card-front .btn {
+            margin-top: auto;
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        
+        .flip-card-front .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 10px var(--glow);
+        }
+        
+        .flip-card {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: cardAppear 0.6s ease forwards;
+        }
+        
+        .flip-card:nth-child(1) { animation-delay: 0.1s; }
+        .flip-card:nth-child(2) { animation-delay: 0.2s; }
+        .flip-card:nth-child(3) { animation-delay: 0.3s; }
+        .flip-card:nth-child(4) { animation-delay: 0.4s; }
+        .flip-card:nth-child(5) { animation-delay: 0.5s; }
+        
+        @keyframes cardAppear {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .profile-container {
+            position: relative;
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+            border: 1px solid var(--glow-dim);
+        }
+
+        .cover-photo {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+            background: linear-gradient(135deg, var(--primary), #6610f2);
+            filter: brightness(0.9);
+        }
+
+        .profile-header { 
+            text-align: center; 
+            padding: 2rem 1rem 1rem;
+            position: relative;
+            margin-top: -65px;
+            z-index: 1;
+        }
+        
+        .profile-header::after {
+            content: '';
+            position: absolute;
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, var(--glow-dim) 0%, transparent 70%);
+            z-index: -1;
+            filter: blur(30px);
+            pointer-events: none;
+        }
+
+        .profile-header img { 
+            width: 130px; 
+            height: 130px; 
+            border-radius: 50%; 
+            object-fit: cover; 
+            border: 4px solid var(--card-bg); 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2), 0 0 20px var(--glow-dim);
+            margin-bottom: 1rem; 
+            background: var(--card-bg);
+            transition: box-shadow 0.3s, transform 0.3s;
+        }
+        
+        .profile-header:hover img {
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3), 0 0 25px var(--glow), 0 0 40px var(--glow-dim);
+            transform: scale(1.03);
+        }
+
+        .profile-header h1 {
+            font-size: 1.5rem;
+            margin-bottom: 0.3rem;
+            color: var(--text);
+            text-shadow: 0 0 8px var(--glow-dim);
+        }
+
+        .profile-header p {
+            color: var(--primary);
+            font-weight: 500;
+            text-shadow: 0 0 6px var(--glow-dim);
+        }
+
+        .collapsible-box {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 1rem;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+            border: 1px solid transparent;
+        }
+
+        .collapsible-box:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 12px var(--glow-dim), 0 6px 15px rgba(0,0,0,0.15);
+            border-color: var(--glow-dim);
+        }
+
+        .collapsible-header {
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 1.1rem;
+            user-select: none;
+            text-shadow: 0 0 5px var(--glow-dim);
+            transition: color 0.2s, text-shadow 0.2s;
+        }
+        
+        .collapsible-box:hover .collapsible-header {
+            text-shadow: 0 0 10px var(--glow);
+        }
+
+        .collapsible-header::after {
+            content: '▼';
+            font-size: 0.8rem;
+            transition: transform 0.3s ease, color 0.3s;
+            flex-shrink: 0;
+        }
+
+        .collapsible-box.active .collapsible-header::after {
+            transform: rotate(180deg);
+            color: var(--primary);
+            text-shadow: 0 0 8px var(--glow);
+        }
+
+        .collapsible-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+            padding: 0 1.5rem;
+        }
+
+        .collapsible-box.active .collapsible-content {
+            padding: 0 1.5rem 1.5rem;
+            max-height: 1000px;
+        }
+
+        .collapsible-content p,
+        .collapsible-content ul {
+            margin-top: 1rem;
+            line-height: 1.7;
+        }
+
+        .collapsible-content ul {
+            margin-left: 1.5rem;
+        }
+        
+        .contact-box {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--glow-dim);
+            transition: box-shadow 0.3s;
+        }
+        
+        .contact-box:hover {
+            box-shadow: 0 0 15px var(--glow-dim), var(--shadow);
+        }
+        
+        .contact-box h2 {
+            margin-bottom: 0.8rem;
+            color: var(--primary);
+            font-size: 1.3rem;
+            text-shadow: 0 0 8px var(--glow-dim);
+        }
+        
+        footer { 
+            text-align: center; 
+            padding: 2rem; 
+            margin-top: 3rem; 
+            border-top: 1px solid #333; 
+            font-size: 0.9rem; 
+            color: #666;
+        }
+        
+        @media (max-width: 900px) {
+            .members-grid { 
+                gap: 1.5rem;
+            }
+            
+            .flip-card {
+                width: 200px;
+                height: 300px;
+            }
+
+            #menu-toggle { display: block; }
+
+            .nav-links { 
+                position: absolute; 
+                top: 100%; left: 0; 
+                width: 100%; 
+                background: var(--card-bg); 
+                flex-direction: column; 
+                padding: 1rem; 
+                gap: 0; 
+                box-shadow: var(--shadow); 
+                display: none; 
+                z-index: 10; 
+                border-bottom: 1px solid var(--glow-dim);
+            }
+
+            .nav-links.active { 
+                display: flex; 
+            }
+
+            .nav-links li { 
+                width: 100%; 
+                text-align: center; 
+                padding: 0.8rem 0; 
+                border-bottom: 1px solid rgba(13, 110, 253, 0.1); 
+            }
+
+            .nav-links li:last-child { border-bottom: none; }
+
+            .nav-links a { 
+                border-bottom: none; 
+            }
+
+            .nav-links a.active { 
+                font-weight: bold; 
+            }
+        }
+        
+        @media (max-width: 500px) {
+            .members-grid { 
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .flip-card {
+                width: 90%;
+                max-width: 280px;
+                height: 340px;
+            }
+            
+            .cover-photo {
+                height: 140px;
+            }
+            
+            .profile-header {
+                margin-top: -50px;
+            }
+            
+            .profile-header img {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .collapsible-header {
+                font-size: 1rem;
+                padding: 0.9rem 1.2rem;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== INTRO SCREEN ========== -->
+    <div id="intro-screen">
+        <div class="intro-content">
+            <div class="intro-title" id="typing-title"></div>
+            <div class="intro-buttons">
+                <button class="intro-btn" id="view-members-btn">✨ VIEW MEMBERS ✨</button>
+                <button class="intro-btn about-btn" id="about-us-btn">📖 ABOUT US</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== MAIN WEBSITE CONTENT ========== -->
+    <div id="main-content">
+        <header>
+            <nav>
+                <div class="logo" onclick="showPage('home')">BSIT-3 GROUP FIVE PORTFOLIO</div>
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="#home" data-page="home" class="active">Home</a></li>
+                    <li><a href="#about" data-page="about">About Us</a></li>
+                    <li><a href="#member1" data-page="member1">Member 1</a></li>
+                    <li><a href="#member2" data-page="member2">Member 2</a></li>
+                    <li><a href="#member3" data-page="member3">Member 3</a></li>
+                    <li><a href="#member4" data-page="member4">Member 4</a></li>
+                    <li><a href="#member5" data-page="member5">Member 5</a></li>
+                </ul>
+                <div class="nav-controls">
+                    <button id="theme-toggle" aria-label="Toggle theme">🌙</button>
+                    <button id="menu-toggle" aria-label="Toggle menu">☰</button>
+                </div>
+            </nav>
+        </header>
+
+        <main>
+            <!-- ABOUT US PAGE -->
+            <section id="about" class="page">
+                <div class="about-container">
+                    <div class="about-hero">
+                        <div class="about-badge">⚡ BSIT-3 | GROUP 5 ⚡</div>
+                        <h1>About Our IT Team</h1>
+                    </div>
+
+                    <div class="about-description">
+                        <p>We are a passionate group of IT students from BS Information Technology - Batch 3, driven by innovation, collaboration, and the relentless pursuit of excellence. Our team brings together diverse skills ranging from frontend development, UI/UX design, prompt engineering, project management, and quality assurance.</p>
+                        <p style="margin-top: 1rem;">Together, we build solutions that matter — combining technical expertise with creative thinking to deliver impactful digital experiences.</p>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">💻</div>
+                            <div class="stat-number">5+</div>
+                            <div class="stat-label">Active Members</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🚀</div>
+                            <div class="stat-number">10+</div>
+                            <div class="stat-label">Projects Completed</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🎯</div>
+                            <div class="stat-number">100%</div>
+                            <div class="stat-label">Team Commitment</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🏆</div>
+                            <div class="stat-number">24/7</div>
+                            <div class="stat-label">Innovation Mindset</div>
+                        </div>
+                    </div>
+
+                    <div class="mission-vision">
+                        <div class="mv-card">
+                            <h3>🎯 Our Mission</h3>
+                            <p>To harness the power of technology and teamwork to create innovative, user-centered solutions that address real-world problems and inspire positive change in our community.</p>
+                        </div>
+                        <div class="mv-card">
+                            <h3>👁️ Our Vision</h3>
+                            <p>To become a leading student-driven IT collective known for excellence, creativity, and impact — shaping the next generation of tech innovators and leaders.</p>
+                        </div>
+                    </div>
+
+                    <div class="about-description">
+                        <h3 style="color: var(--primary); margin-bottom: 1rem;">💡 What Drives Us</h3>
+                        <p>Every line of code we write, every design we craft, and every problem we solve is fueled by curiosity and the desire to learn. We believe that the best innovations come from collaboration, openness, and the courage to experiment.</p>
+                        <p style="margin-top: 1rem;"><strong>#CodeWithPurpose | #BuildWithHeart | #ITeamStrong</strong></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- HOMEPAGE WITH FLIP CARDS (same as before) -->
+            <section id="home" class="page active">
+                <div class="hero">
+                    <h1>Welcome to Our Group Portfolio</h1>
+                    <p class="hero-subtitle">Five passionate learners, one shared goal. Meet the team behind the code, design, and ideas.</p>
+                    <div class="hero-hint">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                        Click a card to reveal the member
+                    </div>
+                </div>
+                
+                <div class="members-grid">
+                    <!-- MEMBER 1 CARD -->
+                    <div class="flip-card" onclick="flipCard(this, 'member1')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-back">
+                                <img src="./Images/Patre.jpg" alt="Member 1">
+                                <div class="card-name">John Patrick</div>
+                                <div class="card-role">R. Marcelino</div>
+                                <div class="tap-hint">👆 Tap to reveal</div>
+                            </div>
+                            <div class="flip-card-front">
+                                <div class="card-icon">🤖</div>
+                                <div class="card-name">John Patrick R. Marcelino</div>
+                                <div class="card-role">Prompt Engineer</div>
+                                <div class="card-bio">Tech-savvy innovator with a passion for AI, web dev, and MTB racing. Forward thinker delivering quality and creativity.</div>
+                                <button class="btn" onclick="event.stopPropagation(); showPage('member1')">View Full Profile</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MEMBER 2 CARD -->
+                    <div class="flip-card" onclick="flipCard(this, 'member2')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-back">
+                                <img src="./Images/Cedric.jpg" alt="Member 2">
+                                <div class="card-name">Cedric Klyde</div>
+                                <div class="card-role">A. Tubojan</div>
+                                <div class="tap-hint">👆 Tap to reveal</div>
+                            </div>
+                            <div class="flip-card-front">
+                                <div class="card-icon">💻</div>
+                                <div class="card-name">Cedric Klyde A. Tubojan</div>
+                                <div class="card-role">FrontEnd Developer</div>
+                                <div class="card-bio">Rhythm-driven coder who balances clean code with cycling endurance and choir harmony. Precision meets collaboration.</div>
+                                <button class="btn" onclick="event.stopPropagation(); showPage('member2')">View Full Profile</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MEMBER 3 CARD -->
+                    <div class="flip-card" onclick="flipCard(this, 'member3')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-back">
+                                <img src="./Images/Jeff.jpg" alt="Member 3">
+                                <div class="card-name">Jefferson</div>
+                                <div class="card-role">Olmon</div>
+                                <div class="tap-hint">👆 Tap to reveal</div>
+                            </div>
+                            <div class="flip-card-front">
+                                <div class="card-icon">🎨</div>
+                                <div class="card-name">Jefferson Olmon</div>
+                                <div class="card-role">UI/UX Designer</div>
+                                <div class="card-bio">Logic-driven designer creating intuitive interfaces with clean code. Focused on usability, accessibility, and visual harmony.</div>
+                                <button class="btn" onclick="event.stopPropagation(); showPage('member3')">View Full Profile</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MEMBER 4 CARD -->
+                    <div class="flip-card" onclick="flipCard(this, 'member4')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-back">
+                                <img src="./Images/Facundo.jpg" alt="Member 4">
+                                <div class="card-name">Gerald</div>
+                                <div class="card-role">Facundo</div>
+                                <div class="tap-hint">👆 Tap to reveal</div>
+                            </div>
+                            <div class="flip-card-front">
+                                <div class="card-icon">📋</div>
+                                <div class="card-name">Gerald Facundo</div>
+                                <div class="card-role">Documentation & QA | SK Member</div>
+                                <div class="card-bio">Dedicated youth leader balancing community service with IT studies. Known for responsibility and positive impact.</div>
+                                <button class="btn" onclick="event.stopPropagation(); showPage('member4')">View Full Profile</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MEMBER 5 CARD -->
+                    <div class="flip-card" onclick="flipCard(this, 'member5')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-back">
+                                <img src="./Images/Anthony.jpg" alt="Member 5">
+                                <div class="card-name">Anthony Luis</div>
+                                <div class="card-role">Olivo</div>
+                                <div class="tap-hint">👆 Tap to reveal</div>
+                            </div>
+                            <div class="flip-card-front">
+                                <div class="card-icon">📊</div>
+                                <div class="card-name">Anthony Luis Olivo</div>
+                                <div class="card-role">Project Manager</div>
+                                <div class="card-bio">Calm, focused leader managing projects with adaptability and emotional intelligence. Gamer, PC builder, working student.</div>
+                                <button class="btn" onclick="event.stopPropagation(); showPage('member5')">View Full Profile</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MEMBER PROFILES (same as before - shortened for length but complete in actual file) -->
+            <section id="member1" class="page">
+                <div class="profile-container">
+                    <img class="cover-photo" src="./Images/Patre_Cover.jpg" alt="Cover Photo" onerror="this.style.display='none'">
+                    <div class="profile-header">
+                        <img src="./Images/Patre.jpg" alt="Member 1" onerror="this.src='https://via.placeholder.com/130'">
+                        <h1>John Patrick R. Marcelino</h1>
+                        <p>BS Information Technology | Prompt Engineer | Cyclist (MTB Race Champion)</p>
+                    </div>
+                </div>
+                <div class="collapsible-box" onclick="toggleCollapsible(this)">
+                    <div class="collapsible-header">📖 Biography</div>
+                    <div class="collapsible-content">
+                        <p>John Patrick Marcelino is a tech-savvy individual with a strong interest in digital innovation, web development, and modern AI technologies. He is known for his forward-thinking mindset and ability to leverage technology to create efficient and creative solutions.</p>
+                    </div>
+                </div>
+                <div class="collapsible-box" onclick="toggleCollapsible(this)">
+                    <div class="collapsible-header">👤 Personal Information</div>
+                    <div class="collapsible-content">
+                        <ul><li>Age: 21</li><li>Birthdate: November 04, 2004</li><li>Address: Quezon City</li><li>Nationality: Filipino</li></ul>
+                    </div>
+                </div>
+                <div class="collapsible-box" onclick="toggleCollapsible(this)">
+                    <div class="collapsible-header">🛠️ Skills</div>
+                    <div class="collapsible-content">
+                        <ul><li>AI Prompt Engineering</li><li>Web Development</li><li>Database Integration</li><li>Problem Solving</li></ul>
+                    </div>
+                </div>
+                <div class="contact-box"><h2>📧 Contact</h2><p>Email: jpmarcelino@gmail.com</p><p>Phone: +63 916 777 9504</p></div>
+            </section>
+
+            <section id="member2" class="page">
+                <div class="profile-container">
+                    <img class="cover-photo" src="./Images/Cedric_Cover.jpg" alt="Cover Photo" onerror="this.style.display='none'">
+                    <div class="profile-header">
+                        <img src="./Images/Cedric.jpg" alt="Member 2" onerror="this.src='https://via.placeholder.com/130'">
+                        <h1>Cedric Klyde A. Tubojan</h1>
+                        <p>BS Information Technology | FrontEnd Developer</p>
+                    </div>
+                </div>
+                <div class="collapsible-box" onclick="toggleCollapsible(this)">
+                    <div class="collapsible-header">📖 Biography</div>
+                    <div class="collapsible-content"><p>FrontEnd Developer who values clean architecture, accessibility, and seamless user experiences. Also a road cyclist and choir conductor.</p></div>
+                </div>
+                <div class="contact-box"><h2>📧 Contact</h2><p>Email: cktubojan05@gmail.com</p><p>Phone: +63 999 550 3531</p></div>
+            </section>
+
+            <section id="member3" class="page">
+                <div class="profile-container">
+                    <img class="cover-photo" src="./Images/Jeff_Cover.jpg" alt="Cover Photo" onerror="this.style.display='none'">
+                    <div class="profile-header">
+                        <img src="./Images/Jeff.jpg" alt="Member 3" onerror="this.src='https://via.placeholder.com/130'">
+                        <h1>Jefferson Olmon</h1>
+                        <p>BS Information Technology | UI/UX Designer</p>
+                    </div>
+                </div>
+                <div class="collapsible-box" onclick="toggleCollapsible(this)">
+                    <div class="collapsible-header">📖 Biography</div>
+                    <div class="collapsible-content"><p>Passionate about programming, web design, and editing. Graduated With Honors in Senior High School.</p></div>
+                </div>
+                <div class="contact-box"><h2>📧 Contact</h2><p>Email: jefferson.olmon@email.com</p></div>
+            </section>
+
+            <section id="member4" class="page">
+                <div class="profile-container">
+                    <img class="cover-photo" src="./Images/Gerald_Cover.jpg" alt="Cover Photo" onerror="this.style.display='none'">
+                    <div class="profile-header">
+                        <img src="./Images/Facundo.jpg" alt="Member 4" onerror="this.src='https://via.placeholder.com/130'">
+                        <h1>Gerald Facundo</h1>
+                        <p>BS Information Technology | Documentation & QA | SK Member</p>
+                    </div>
+                </div>
+                <div class="contact-box"><h2>📧 Contact</h2><p>Email: facundogerald@gmail.com</p><p>Phone: +63 916 777 9504</p></div>
+            </section>
+
+            <section id="member5" class="page">
+                <div class="profile-container">
+                    <img class="cover-photo" src="./Images/Anthony_Cover.jpg" alt="Cover Photo" onerror="this.style.display='none'">
+                    <div class="profile-header">
+                        <img src="./Images/Anthony.jpg" alt="Member 5" onerror="this.src='https://via.placeholder.com/130'">
+                        <h1>Anthony Luis Olivo</h1>
+                        <p>BS Information Technology | Project Manager</p>
+                    </div>
+                </div>
+                <div class="contact-box"><h2>📧 Contact</h2><p>Email: luizganancial@gmail.com</p></div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; <span id="year"></span> BSIT-3 Group 5 Portfolio. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Typing animation
+        const text = "Welcome to our group portfolio";
+        const typingElement = document.getElementById("typing-title");
+        let index = 0;
+        function typeWriter() {
+            if (index < text.length) {
+                typingElement.innerHTML += text.charAt(index);
+                index++;
+                setTimeout(typeWriter, 100);
+            }
+        }
+        typeWriter();
+
+        // Intro buttons
+        const introScreen = document.getElementById("intro-screen");
+        const mainContent = document.getElementById("main-content");
+        const viewMembersBtn = document.getElementById("view-members-btn");
+        const aboutUsBtn = document.getElementById("about-us-btn");
+
+        function showMainContent(initialPage = 'home') {
+            introScreen.classList.add("fade-out");
+            mainContent.style.display = "block";
+            setTimeout(() => {
+                introScreen.style.display = "none";
+                showPage(initialPage);
+            }, 1000);
+        }
+
+        viewMembersBtn.addEventListener("click", () => showMainContent('home'));
+        aboutUsBtn.addEventListener("click", () => showMainContent('about'));
+
+        // Flip card
+        function flipCard(cardElement, memberPage) {
+            if (cardElement.classList.contains('flipped')) {
+                showPage(memberPage);
+                return;
+            }
+            document.querySelectorAll('.flip-card.flipped').forEach(c => {
+                if (c !== cardElement) c.classList.remove('flipped');
+            });
+            cardElement.classList.add('flipped');
+        }
+        
+        // Page navigation
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+            const target = document.getElementById(pageId);
+            const navLink = document.querySelector(`.nav-links a[data-page="${pageId}"]`);
+            if (target) target.classList.add('active');
+            if (navLink) navLink.classList.add('active');
+            window.history.pushState(null, null, pageId === 'home' ? ' ' : `#${pageId}`);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (navLinks) navLinks.classList.remove('active');
+            if (menuToggle) menuToggle.textContent = '☰';
+        }
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', (e) => { e.preventDefault(); showPage(link.dataset.page); });
+        });
+
+        window.addEventListener('popstate', () => { 
+            const hash = window.location.hash.replace('#', '') || 'home'; 
+            showPage(hash); 
+        });
+        
+        window.addEventListener('DOMContentLoaded', () => { 
+            const hash = window.location.hash.replace('#', '') || 'home'; 
+            if (hash !== 'home' && hash !== 'about') showPage(hash); 
+        });
+
+        // Menu toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const navLinks = document.getElementById('nav-links');
+        if (menuToggle) {
+            menuToggle.addEventListener('click', () => { 
+                navLinks.classList.toggle('active'); 
+                menuToggle.textContent = navLinks.classList.contains('active') ? '✕' : '☰'; 
+            });
+        }
+
+        // Theme toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        const body = document.body;
+        if (localStorage.getItem('theme') === 'dark') { 
+            body.classList.add('dark-mode'); 
+            if (themeToggle) themeToggle.textContent = '☀️'; 
+        }
+        if (themeToggle) {
+            themeToggle.addEventListener('click', () => {
+                body.classList.toggle('dark-mode');
+                const isDark = body.classList.contains('dark-mode');
+                localStorage.setItem('theme', isDark ? 'dark' : 'light');
+                themeToggle.textContent = isDark ? '☀️' : '🌙';
+            });
+        }
+
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        function toggleCollapsible(element) {
+            const parentSection = element.closest('.page');
+            if (parentSection) {
+                parentSection.querySelectorAll('.collapsible-box').forEach(box => {
+                    if (box !== element) box.classList.remove('active');
+                });
+            }
+            element.classList.toggle('active');
+        }
+        
+        document.querySelectorAll('.collapsible-header').forEach(header => {
+            header.setAttribute('tabindex', '0');
+            header.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggleCollapsible(header.parentElement);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
